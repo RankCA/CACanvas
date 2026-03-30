@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>CA Canvas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  </head>
+  <body>
+
+    <!-- Auth Modal -->
+    <div id="authOverlay" class="auth-overlay">
+      <div class="auth-modal">
+        <h2 id="authTitle">Sign In</h2>
+        <p id="authSubtitle">Join the canvas. One pixel per minute.</p>
+
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tabLogin" onclick="switchTab('login')">Login</button>
+          <button class="auth-tab" id="tabSignup" onclick="switchTab('signup')">Sign Up</button>
+        </div>
+
+        <input type="email" id="authEmail" placeholder="Email" autocomplete="email" />
+        <input type="password" id="authPassword" placeholder="Password" autocomplete="current-password" />
+        <div id="authError" class="auth-error"></div>
+        <button class="auth-submit" id="authSubmit" onclick="handleAuth()">Sign In</button>
+      </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="app" class="hidden">
+      <header>
+        <h1>CA Canvas</h1>
+        <div class="user-bar">
+          <span id="userEmail"></span>
+          <button class="sign-out-btn" onclick="signOut()">Sign Out</button>
+        </div>
+      </header>
+
+      <p class="subtitle">One pixel per minute. Make it count.</p>
+
+      <!-- Cooldown Bar -->
+      <div class="cooldown-wrapper">
+        <div class="cooldown-bar-track">
+          <div class="cooldown-bar-fill" id="cooldownFill"></div>
+        </div>
+        <span id="cooldownLabel" class="cooldown-label">Ready to place!</span>
+      </div>
+
+      <!-- Color Palette -->
+      <div class="button-container">
+        <button id="legendBlack" title="Black (1)">1</button>
+        <button id="legendRed" title="Red (2)">2</button>
+        <button id="legendBlue" title="Blue (3)">3</button>
+        <button id="legendGreen" title="Green (4)">4</button>
+        <button id="legendYellow" title="Yellow (5)">5</button>
+        <button id="legendOrange" title="Orange (6)">6</button>
+        <button id="legendPurple" title="Purple (7)">7</button>
+        <button id="legendPink" title="Pink (8)">8</button>
+        <button id="legendBrown" title="Brown (9)">9</button>
+      </div>
+
+      <!-- Grid -->
+      <div id="canvasGrid" class="grid-container"></div>
+
+      <p class="hint">Click a cell to paint · Use keys 1–9 to pick a colour</p>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
